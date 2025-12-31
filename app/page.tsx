@@ -2,6 +2,7 @@ import Link from "next/link";
 import Typewriter from "@/components/Typewriter";
 import Gallery from "@/components/Gallery";
 import { ArrowRight } from "lucide-react";
+import { getAchievementImages } from "@/lib/achievements";
 
 export default function Home() {
   return (
@@ -42,7 +43,7 @@ export default function Home() {
         </div>
       </section>
 
-      <Gallery />
+      <Gallery initialImages={getAchievementImages()} />
     </div>
   );
 }

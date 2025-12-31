@@ -4,19 +4,12 @@ import Image from "next/image";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 
-const images = [
-    "/achivement img/IMG_8680.JPG",
-    "/achivement img/ducat.jpg",
-    "/achivement img/DSC05567 (1).JPG",
-    "/achivement img/DSC05470 (1).JPG",
-    "/achivement img/1762109220202.jpg",
-    "/achivement img/1746213318561.jpg",
-    "/achivement img/1738417738772.jpg",
-    "/achivement img/1729427829724.jpg",
-    "/achivement img/1729280690101.jpg",
-];
+interface GalleryProps {
+    initialImages: string[];
+}
 
-export default function Gallery() {
+export default function Gallery({ initialImages = [] }: GalleryProps) {
+    const images = initialImages;
     const [selectedImage, setSelectedImage] = useState<string | null>(null);
 
     return (
